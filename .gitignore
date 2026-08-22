@@ -1,0 +1,7 @@
+# ダウンロードした生データ（再取得できるので追跡しない）
+data/raw/
+
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
