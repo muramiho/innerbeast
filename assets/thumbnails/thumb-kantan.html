@@ -1,0 +1,409 @@
+<title>最初の1歩サムネ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
+
+<style>
+:root{
+  --page-bg:#F3F1EE;
+  --page-fg:#26221E;
+  --page-muted:#7A736B;
+  --page-line:#DFD9D1;
+  --page-card:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page-bg:#16130F;
+    --page-fg:#EDE7DF;
+    --page-muted:#9A9188;
+    --page-line:#2E2822;
+    --page-card:#1E1A15;
+  }
+}
+:root[data-theme="dark"]{
+  --page-bg:#16130F;
+  --page-fg:#EDE7DF;
+  --page-muted:#9A9188;
+  --page-line:#2E2822;
+  --page-card:#1E1A15;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--page-bg);
+  color:var(--page-fg);
+  font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  padding:clamp(16px,4vw,48px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(14px,2.4vw,26px);
+}
+
+.stage{
+  width:min(100%,1280px);
+  container-type:inline-size;
+}
+
+/* ============================================================
+   ARTBOARD — 1280x720. All sizes in cqw so it scales exactly.
+   1cqw = 12.8px at full size.
+   ============================================================ */
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#0A0507;
+  border:0.86cqw solid #F4530C;
+  font-weight:900;
+  line-height:1;
+  user-select:none;
+  box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.35);
+}
+
+/* ---- background: ember field ---- */
+.board canvas.embers{
+  position:absolute; inset:0; width:100%; height:100%;
+  display:block;
+}
+.vignette{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(120% 80% at 50% 42%, rgba(255,120,30,.16) 0%, rgba(255,80,10,.05) 38%, rgba(0,0,0,0) 66%),
+    radial-gradient(90% 70% at 50% 100%, rgba(255,90,15,.20), rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,.60) 100%);
+  pointer-events:none;
+}
+
+/* ---- plan cards mock ---- */
+.cards{
+  position:absolute;
+  left:8.6cqw; top:22.5cqw;
+  width:45cqw; height:29cqw;
+  display:flex; align-items:center; justify-content:center;
+  gap:1.5cqw;
+}
+.card{
+  width:12.6cqw; height:25.4cqw;
+  background:#FDFDFD;
+  border-radius:1cqw;
+  box-shadow:0 1.2cqw 2.6cqw rgba(0,0,0,.55);
+  padding:0 0 0.9cqw;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  opacity:.82;
+}
+.card .head{
+  height:2.4cqw; background:#1E2A4A;
+  display:flex; align-items:center; justify-content:center;
+}
+.card .head span{
+  font-size:0.72cqw; color:#fff; font-weight:700; letter-spacing:.06em;
+}
+.card .body{padding:0.9cqw 0.9cqw 0; display:flex; flex-direction:column; gap:0.42cqw;}
+.card .l{height:0.34cqw; border-radius:0.17cqw; background:#C6CBD6;}
+.card .l.w9{width:90%} .card .l.w7{width:72%} .card .l.w5{width:54%} .card .l.w8{width:82%}
+.card .btn{
+  margin:0.9cqw 0.9cqw 0; height:1.9cqw; border-radius:0.95cqw;
+  background:#1E2A4A; display:flex; align-items:center; justify-content:center;
+}
+.card .btn span{font-size:0.62cqw;color:#fff;font-weight:700;letter-spacing:.06em}
+.card .list{padding:0.9cqw 0.9cqw 0; display:flex; flex-direction:column; gap:0.62cqw;}
+.card .row{display:flex; align-items:center; gap:0.5cqw;}
+.card .row i{
+  width:0.72cqw; height:0.72cqw; flex:none;
+  background:#5B6478;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.3 5.7 9 17l-5.3-5.3 1.4-1.4L9 14.2l9.9-9.9z'/></svg>") center/contain no-repeat;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.3 5.7 9 17l-5.3-5.3 1.4-1.4L9 14.2l9.9-9.9z'/></svg>") center/contain no-repeat;
+}
+.card .row b{height:0.3cqw; border-radius:0.15cqw; background:#C6CBD6; flex:1}
+
+.card.pick{
+  width:14.4cqw; height:28.4cqw;
+  opacity:1;
+  border:0.4cqw solid #FFA83A;
+  box-shadow:0 0 2.4cqw rgba(255,150,40,.55), 0 1.6cqw 3cqw rgba(0,0,0,.6);
+}
+.card.pick .head{background:#6C3BD1; height:2.7cqw;}
+
+/* ---- arrow ---- */
+.arrow{
+  position:absolute;
+  left:24.4cqw; top:32.8cqw;
+  width:16cqw; height:14cqw;
+  filter:drop-shadow(0 0.8cqw 1.2cqw rgba(0,0,0,.55));
+}
+
+/* ---- portrait ---- */
+.portrait{
+  position:absolute;
+  right:0.4cqw; bottom:0;
+  width:34cqw; height:60cqw;
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.portrait img{
+  width:100%; height:100%;
+  object-fit:contain; object-position:bottom center;
+  /* --- retouch: lift, punch, warmth, cut-out separation --- */
+  filter:
+    brightness(1.07)
+    contrast(1.09)
+    saturate(1.12)
+    drop-shadow(0 0 0.18cqw rgba(255,190,130,.65))
+    drop-shadow(0 0 1.6cqw rgba(255,110,30,.30))
+    drop-shadow(0 1.2cqw 2.4cqw rgba(0,0,0,.55));
+}
+/* rim light + warm grade, masked to the cut-out itself */
+.portrait .grade{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(255deg, rgba(255,150,60,.28) 0%, rgba(255,150,60,0) 38%),
+    linear-gradient(15deg, rgba(255,120,40,.16) 0%, rgba(255,120,40,0) 30%),
+    linear-gradient(180deg, rgba(255,240,220,.10) 0%, rgba(0,0,0,0) 30%);
+  mix-blend-mode:screen;
+  pointer-events:none;
+  -webkit-mask:var(--portrait) bottom center/contain no-repeat;
+          mask:var(--portrait) bottom center/contain no-repeat;
+}
+.portrait.empty img,.portrait.empty .grade{display:none}
+.portrait .slot{
+  width:78%; height:82%;
+  border:0.3cqw dashed rgba(255,200,150,.55);
+  border-radius:1cqw;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8cqw;
+  color:rgba(255,215,180,.85);
+  font-size:1.35cqw; font-weight:700; letter-spacing:.04em; text-align:center;
+  background:rgba(255,120,40,.06);
+}
+.portrait .slot small{font-size:1.05cqw;font-weight:500;opacity:.8}
+.portrait:not(.empty) .slot{display:none}
+
+/* ---- text layer ---- */
+.badge{
+  position:absolute; left:2.6cqw; top:2.2cqw;
+  background:#6C3BD1;
+  padding:0.55cqw 1.15cqw 0.95cqw;
+  border-radius:0.5cqw;
+  box-shadow:0 0.7cqw 1.4cqw rgba(0,0,0,.5);
+  font-size:4.7cqw; color:#fff;
+  letter-spacing:.02em;
+}
+
+.line-top{
+  position:absolute; left:16cqw; top:1.6cqw;
+  font-size:9.4cqw;
+  color:#fff;
+  -webkit-text-stroke:1.05cqw #0B0A0C;
+  paint-order:stroke fill;
+  letter-spacing:-.015em;
+  filter:drop-shadow(0 0.55cqw 0.9cqw rgba(0,0,0,.6));
+  white-space:nowrap;
+}
+
+.ribbon{
+  position:absolute; left:0; right:0; bottom:15.1cqw;
+  display:flex; align-items:center; justify-content:center; gap:1.5cqw;
+  padding-right:22cqw;
+  pointer-events:none;
+}
+.ribbon span{
+  font-size:2.8cqw; color:#fff; font-weight:900;
+  -webkit-text-stroke:0.55cqw #0B0A0C;
+  paint-order:stroke fill;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.ribbon i{
+  display:block; width:0.62cqw; height:3.4cqw; border-radius:0.31cqw;
+  background:#fff; flex:none;
+  box-shadow:0 0 0 0.24cqw #0B0A0C;
+}
+.ribbon i.l{transform:rotate(19deg)}
+.ribbon i.r{transform:rotate(-19deg)}
+
+.punch{
+  position:absolute; left:2.4cqw; bottom:1.4cqw;
+  font-size:11.2cqw;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+  color:transparent;
+  -webkit-text-stroke:2.4cqw #fff;
+  paint-order:stroke fill;
+  filter:drop-shadow(0 0.7cqw 1.1cqw rgba(0,0,0,.65));
+}
+.punch::after{
+  content:attr(data-text);
+  position:absolute; left:0; top:0;
+  color:#FFE01F;
+  -webkit-text-stroke:1.0cqw #0B0A0C;
+  paint-order:stroke fill;
+}
+
+.nameplate{
+  position:absolute; right:2.2cqw; bottom:10.6cqw;
+  text-align:right; line-height:1.5;
+  color:#fff;
+  -webkit-text-stroke:0.34cqw #0B0A0C;
+  paint-order:stroke fill;
+}
+.nameplate .co{font-size:1.45cqw; font-weight:700}
+.nameplate .nm{font-size:1.75cqw; font-weight:900; letter-spacing:.04em}
+
+/* ---- page chrome ---- */
+.caption{
+  width:min(100%,1280px);
+  display:flex; flex-wrap:wrap; gap:10px 22px;
+  align-items:baseline; justify-content:space-between;
+  font-size:13px; color:var(--page-muted); font-weight:500;
+  border-top:1px solid var(--page-line);
+  padding-top:14px;
+}
+.caption b{color:var(--page-fg); font-weight:700}
+.caption code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px; background:var(--page-card);
+  border:1px solid var(--page-line); border-radius:5px; padding:1px 6px;
+}
+@media (prefers-reduced-motion: reduce){
+  .board canvas.embers{opacity:.9}
+}
+</style>
+
+<div class="stage">
+  <div class="board" id="board">
+    <canvas class="embers" id="embers" width="1280" height="720"></canvas>
+    <div class="vignette"></div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="head"><span>Free</span></div>
+        <div class="body"><i class="l w9"></i><i class="l w7"></i><i class="l w8"></i><i class="l w5"></i></div>
+        <div class="btn"><span>SELECT</span></div>
+        <div class="list">
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+        </div>
+      </div>
+
+      <div class="card pick">
+        <div class="head"><span>Pro</span></div>
+        <div class="body"><i class="l w9"></i><i class="l w7"></i><i class="l w8"></i><i class="l w5"></i></div>
+        <div class="btn"><span>SELECT</span></div>
+        <div class="list">
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="head"><span>Max</span></div>
+        <div class="body"><i class="l w9"></i><i class="l w7"></i><i class="l w8"></i><i class="l w5"></i></div>
+        <div class="btn"><span>SELECT</span></div>
+        <div class="list">
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="arrow" viewBox="0 0 200 175" aria-hidden="true">
+      <path d="M188 168 C150 158, 96 138, 62 96 L34 118 L18 22 L112 44 L84 66 C110 100, 152 122, 192 132 Z"
+            fill="#E1170F" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="portrait empty" id="portrait">
+      <img alt="" src="">
+      <div class="grade"></div>
+      <div class="slot">顔写真スロット<small>切り抜きPNGを送ってもらえれば<br>ここに入れて色補正します</small></div>
+    </div>
+
+    <div class="badge">初心者OK</div>
+    <div class="line-top">どこよりも簡単</div>
+
+    <div class="ribbon"><i class="l"></i><span>迷ったらこの順番でOK</span><i class="r"></i></div>
+
+    <div class="punch" data-text="最初の1歩はこれだけ">最初の1歩はこれだけ</div>
+
+    <div class="nameplate">
+      <div class="co">株式会社LeapAI 執行役員</div>
+      <div class="nm">村松 美穂</div>
+    </div>
+  </div>
+</div>
+
+<div class="caption">
+  <div><b>1280 × 720</b> ／ コピー差し替え版</div>
+  <div>顔写真は <code>.portrait img</code> に差し込み、<code>--portrait</code> に同じURLを入れるとリムライトも乗ります</div>
+</div>
+
+<script>
+(function(){
+  const c = document.getElementById('embers');
+  const ctx = c.getContext('2d');
+  const W = 1280, H = 720;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // deterministic-ish PRNG so the field looks the same every load
+  let s = 20260824;
+  const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+
+  const P = [];
+  for (let i = 0; i < 220; i++){
+    P.push({
+      x: rnd() * W,
+      y: rnd() * H,
+      r: 0.7 + rnd() * 3.1,
+      vy: -(0.12 + rnd() * 0.55),
+      vx: (rnd() - 0.5) * 0.28,
+      a: 0.25 + rnd() * 0.75,
+      hue: 18 + rnd() * 22
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const g = ctx.createRadialGradient(W*0.5, H*0.62, 40, W*0.5, H*0.62, 760);
+    g.addColorStop(0, '#2A0D04');
+    g.addColorStop(0.45, '#170705');
+    g.addColorStop(1, '#080405');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of P){
+      const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.5);
+      grd.addColorStop(0, `hsla(${p.hue},100%,72%,${p.a})`);
+      grd.addColorStop(0.35, `hsla(${p.hue},100%,52%,${p.a * 0.42})`);
+      grd.addColorStop(1, 'hsla(20,100%,50%,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function step(){
+    for (const p of P){
+      p.y += p.vy; p.x += p.vx;
+      if (p.y < -20){ p.y = H + 20; p.x = rnd() * W; }
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  draw();
+  if (!reduce) requestAnimationFrame(step);
+})();
+</script>
