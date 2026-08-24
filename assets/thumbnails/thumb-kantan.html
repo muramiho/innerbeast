@@ -5,269 +5,174 @@
 
 <style>
 :root{
-  --page-bg:#F3F1EE;
-  --page-fg:#26221E;
-  --page-muted:#7A736B;
-  --page-line:#DFD9D1;
-  --page-card:#FFFFFF;
+  --page-bg:#F3F1EE; --page-fg:#26221E; --page-muted:#7A736B;
+  --page-line:#DFD9D1; --page-card:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --page-bg:#16130F;
-    --page-fg:#EDE7DF;
-    --page-muted:#9A9188;
-    --page-line:#2E2822;
-    --page-card:#1E1A15;
+    --page-bg:#16130F; --page-fg:#EDE7DF; --page-muted:#9A9188;
+    --page-line:#2E2822; --page-card:#1E1A15;
   }
 }
 :root[data-theme="dark"]{
-  --page-bg:#16130F;
-  --page-fg:#EDE7DF;
-  --page-muted:#9A9188;
-  --page-line:#2E2822;
-  --page-card:#1E1A15;
+  --page-bg:#16130F; --page-fg:#EDE7DF; --page-muted:#9A9188;
+  --page-line:#2E2822; --page-card:#1E1A15;
 }
 
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--page-bg);
-  color:var(--page-fg);
+  margin:0; background:var(--page-bg); color:var(--page-fg);
   font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
-  padding:clamp(16px,4vw,48px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:clamp(14px,2.4vw,26px);
+  padding:clamp(14px,3.5vw,44px);
+  display:flex; flex-direction:column; align-items:center; gap:clamp(12px,2.2vw,24px);
 }
+.stage{width:min(100%,1280px); container-type:inline-size;}
 
-.stage{
-  width:min(100%,1280px);
-  container-type:inline-size;
-}
-
-/* ============================================================
-   ARTBOARD — 1280x720. All sizes in cqw so it scales exactly.
-   1cqw = 12.8px at full size.
-   ============================================================ */
+/* ===== ARTBOARD 1280x720 — 1cqw = 12.8px ===== */
 .board{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-  overflow:hidden;
-  background:#0A0507;
-  border:0.86cqw solid #F4530C;
-  font-weight:900;
-  line-height:1;
-  user-select:none;
-  box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.35);
+  position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
+  background:#0A0507; border:0.8cqw solid #EF4A0F;
+  font-weight:900; line-height:1; user-select:none;
+  box-shadow:0 1.2cqw 3.4cqw rgba(0,0,0,.34);
 }
-
-/* ---- background: ember field ---- */
-.board canvas.embers{
-  position:absolute; inset:0; width:100%; height:100%;
-  display:block;
-}
+.board canvas.embers{position:absolute; inset:0; width:100%; height:100%; display:block}
 .vignette{
-  position:absolute; inset:0;
+  position:absolute; inset:0; pointer-events:none;
   background:
-    radial-gradient(120% 80% at 50% 42%, rgba(255,120,30,.16) 0%, rgba(255,80,10,.05) 38%, rgba(0,0,0,0) 66%),
-    radial-gradient(90% 70% at 50% 100%, rgba(255,90,15,.20), rgba(0,0,0,0) 60%),
-    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,.60) 100%);
-  pointer-events:none;
+    radial-gradient(115% 78% at 52% 44%, rgba(255,124,32,.09) 0%, rgba(255,84,12,.03) 38%, rgba(0,0,0,0) 66%),
+    radial-gradient(88% 66% at 50% 100%, rgba(255,92,16,.18), rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 60%, rgba(0,0,0,.58) 100%);
 }
 
-/* ---- plan cards mock ---- */
+/* ---- plan cards ---- */
 .cards{
-  position:absolute;
-  left:8.6cqw; top:22.5cqw;
-  width:45cqw; height:29cqw;
-  display:flex; align-items:center; justify-content:center;
-  gap:1.5cqw;
+  position:absolute; left:9.4cqw; top:12.4cqw; width:38cqw; height:25cqw;
+  display:flex; align-items:center; justify-content:center; gap:1.5cqw;
+  filter:drop-shadow(0 0 2.2cqw rgba(255,255,255,.10));
 }
 .card{
-  width:12.6cqw; height:25.4cqw;
-  background:#FDFDFD;
-  border-radius:1cqw;
-  box-shadow:0 1.2cqw 2.6cqw rgba(0,0,0,.55);
-  padding:0 0 0.9cqw;
-  overflow:hidden;
-  display:flex; flex-direction:column;
-  opacity:.82;
+  width:10.2cqw; height:22.3cqw; background:#FCFCFD; border-radius:0.85cqw;
+  box-shadow:0 1cqw 2.2cqw rgba(0,0,0,.55); overflow:hidden;
+  display:flex; flex-direction:column; filter:brightness(.96);
 }
-.card .head{
-  height:2.4cqw; background:#1E2A4A;
-  display:flex; align-items:center; justify-content:center;
-}
-.card .head span{
-  font-size:0.72cqw; color:#fff; font-weight:700; letter-spacing:.06em;
-}
-.card .body{padding:0.9cqw 0.9cqw 0; display:flex; flex-direction:column; gap:0.42cqw;}
-.card .l{height:0.34cqw; border-radius:0.17cqw; background:#C6CBD6;}
-.card .l.w9{width:90%} .card .l.w7{width:72%} .card .l.w5{width:54%} .card .l.w8{width:82%}
-.card .btn{
-  margin:0.9cqw 0.9cqw 0; height:1.9cqw; border-radius:0.95cqw;
-  background:#1E2A4A; display:flex; align-items:center; justify-content:center;
-}
-.card .btn span{font-size:0.62cqw;color:#fff;font-weight:700;letter-spacing:.06em}
-.card .list{padding:0.9cqw 0.9cqw 0; display:flex; flex-direction:column; gap:0.62cqw;}
-.card .row{display:flex; align-items:center; gap:0.5cqw;}
+.card .head{height:2.2cqw; background:#1B2540; display:flex; align-items:center; justify-content:center}
+.card .head span{font-size:0.62cqw; color:#fff; font-weight:700; letter-spacing:.08em}
+.card .body{padding:0.8cqw 0.75cqw 0; display:flex; flex-direction:column; gap:0.5cqw}
+.card .l{height:0.3cqw; border-radius:0.15cqw; background:#C3C9D5}
+.card .l.w9{width:92%} .card .l.w8{width:80%} .card .l.w7{width:68%} .card .l.w5{width:50%}
+.card .btn{margin:0.8cqw 0.75cqw 0; height:1.7cqw; border-radius:0.85cqw; background:#1B2540;
+  display:flex; align-items:center; justify-content:center}
+.card .btn span{font-size:0.52cqw; color:#fff; font-weight:700; letter-spacing:.1em}
+.card .list{padding:0.95cqw 0.75cqw 0; display:flex; flex-direction:column; gap:1cqw}
+.card .row{display:flex; align-items:center; gap:0.45cqw}
 .card .row i{
-  width:0.72cqw; height:0.72cqw; flex:none;
-  background:#5B6478;
+  width:0.62cqw; height:0.62cqw; flex:none; background:#5A6379;
   -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.3 5.7 9 17l-5.3-5.3 1.4-1.4L9 14.2l9.9-9.9z'/></svg>") center/contain no-repeat;
           mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.3 5.7 9 17l-5.3-5.3 1.4-1.4L9 14.2l9.9-9.9z'/></svg>") center/contain no-repeat;
 }
-.card .row b{height:0.3cqw; border-radius:0.15cqw; background:#C6CBD6; flex:1}
-
+.card .row b{height:0.26cqw; border-radius:0.13cqw; background:#C3C9D5; flex:1}
 .card.pick{
-  width:14.4cqw; height:28.4cqw;
-  opacity:1;
-  border:0.4cqw solid #FFA83A;
-  box-shadow:0 0 2.4cqw rgba(255,150,40,.55), 0 1.6cqw 3cqw rgba(0,0,0,.6);
+  width:11.4cqw; height:24cqw; opacity:1;
+  border:0.34cqw solid #FFAE45;
+  box-shadow:0 0 2.2cqw rgba(255,158,52,.55), 0 1.3cqw 2.6cqw rgba(0,0,0,.6);
 }
-.card.pick .head{background:#6C3BD1; height:2.7cqw;}
+.card.pick .head{background:#6935CE; height:2.4cqw}
 
 /* ---- arrow ---- */
 .arrow{
-  position:absolute;
-  left:24.4cqw; top:32.8cqw;
-  width:16cqw; height:14cqw;
-  filter:drop-shadow(0 0.8cqw 1.2cqw rgba(0,0,0,.55));
+  position:absolute; left:28.6cqw; top:20.4cqw; width:17cqw; height:14cqw;
+  filter:drop-shadow(0 0.7cqw 1.1cqw rgba(0,0,0,.55));
 }
 
 /* ---- portrait ---- */
 .portrait{
-  position:absolute;
-  right:0.4cqw; bottom:0;
-  width:34cqw; height:60cqw;
+  position:absolute; right:0; bottom:0; width:36cqw; height:45cqw;
   display:flex; align-items:flex-end; justify-content:center;
 }
 .portrait img{
-  width:100%; height:100%;
-  object-fit:contain; object-position:bottom center;
-  /* --- retouch: lift, punch, warmth, cut-out separation --- */
+  width:100%; height:100%; object-fit:contain; object-position:bottom center;
+  /* retouch: lift / punch / warmth / cut-out separation */
   filter:
-    brightness(1.07)
-    contrast(1.09)
-    saturate(1.12)
-    drop-shadow(0 0 0.18cqw rgba(255,190,130,.65))
-    drop-shadow(0 0 1.6cqw rgba(255,110,30,.30))
-    drop-shadow(0 1.2cqw 2.4cqw rgba(0,0,0,.55));
+    brightness(1.07) contrast(1.09) saturate(1.12)
+    drop-shadow(0 0 0.16cqw rgba(255,196,140,.60))
+    drop-shadow(0 0 1.5cqw rgba(255,112,32,.28))
+    drop-shadow(0 1cqw 2.1cqw rgba(0,0,0,.5));
 }
-/* rim light + warm grade, masked to the cut-out itself */
 .portrait .grade{
-  position:absolute; inset:0;
+  position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
   background:
-    linear-gradient(255deg, rgba(255,150,60,.28) 0%, rgba(255,150,60,0) 38%),
-    linear-gradient(15deg, rgba(255,120,40,.16) 0%, rgba(255,120,40,0) 30%),
-    linear-gradient(180deg, rgba(255,240,220,.10) 0%, rgba(0,0,0,0) 30%);
-  mix-blend-mode:screen;
-  pointer-events:none;
+    linear-gradient(255deg, rgba(255,152,64,.26) 0%, rgba(255,152,64,0) 36%),
+    linear-gradient(15deg, rgba(255,120,40,.15) 0%, rgba(255,120,40,0) 28%),
+    linear-gradient(180deg, rgba(255,240,220,.09) 0%, rgba(0,0,0,0) 28%);
   -webkit-mask:var(--portrait) bottom center/contain no-repeat;
           mask:var(--portrait) bottom center/contain no-repeat;
 }
 .portrait.empty img,.portrait.empty .grade{display:none}
 .portrait .slot{
-  width:78%; height:82%;
-  border:0.3cqw dashed rgba(255,200,150,.55);
-  border-radius:1cqw;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8cqw;
-  color:rgba(255,215,180,.85);
-  font-size:1.35cqw; font-weight:700; letter-spacing:.04em; text-align:center;
-  background:rgba(255,120,40,.06);
+  width:76%; height:80%; border:0.28cqw dashed rgba(255,202,152,.5); border-radius:0.9cqw;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.7cqw;
+  color:rgba(255,216,182,.82); font-size:1.3cqw; font-weight:700; letter-spacing:.04em;
+  text-align:center; background:rgba(255,120,40,.05);
 }
-.portrait .slot small{font-size:1.05cqw;font-weight:500;opacity:.8}
+.portrait .slot small{font-size:1cqw; font-weight:500; opacity:.78; line-height:1.6}
 .portrait:not(.empty) .slot{display:none}
 
-/* ---- text layer ---- */
+/* ---- copy ---- */
 .badge{
-  position:absolute; left:2.6cqw; top:2.2cqw;
-  background:#6C3BD1;
-  padding:0.55cqw 1.15cqw 0.95cqw;
-  border-radius:0.5cqw;
-  box-shadow:0 0.7cqw 1.4cqw rgba(0,0,0,.5);
-  font-size:4.7cqw; color:#fff;
-  letter-spacing:.02em;
+  position:absolute; left:1.4cqw; top:1.9cqw;
+  background:#5C2FD0; padding:0.5cqw 0.8cqw 0.75cqw; border-radius:0.35cqw;
+  box-shadow:0 0.6cqw 1.2cqw rgba(0,0,0,.5);
+  font-size:4.2cqw; color:#fff; letter-spacing:.01em;
+  -webkit-text-stroke:0.22cqw #17091F; paint-order:stroke fill;
 }
-
 .line-top{
-  position:absolute; left:16cqw; top:1.6cqw;
-  font-size:9.4cqw;
-  color:#fff;
-  -webkit-text-stroke:1.05cqw #0B0A0C;
-  paint-order:stroke fill;
-  letter-spacing:-.015em;
-  filter:drop-shadow(0 0.55cqw 0.9cqw rgba(0,0,0,.6));
-  white-space:nowrap;
+  position:absolute; left:17.2cqw; top:1.8cqw;
+  font-size:9.6cqw; color:#fff; letter-spacing:-.015em; white-space:nowrap;
+  -webkit-text-stroke:1.0cqw #0B0A0C; paint-order:stroke fill;
+  filter:drop-shadow(0 0.5cqw 0.85cqw rgba(0,0,0,.6));
 }
-
 .ribbon{
-  position:absolute; left:0; right:0; bottom:15.1cqw;
-  display:flex; align-items:center; justify-content:center; gap:1.5cqw;
-  padding-right:22cqw;
-  pointer-events:none;
+  position:absolute; left:2cqw; width:56cqw; bottom:14.4cqw;
+  display:flex; align-items:center; justify-content:center; gap:1.4cqw; pointer-events:none;
 }
 .ribbon span{
-  font-size:2.8cqw; color:#fff; font-weight:900;
-  -webkit-text-stroke:0.55cqw #0B0A0C;
-  paint-order:stroke fill;
-  letter-spacing:.01em;
-  white-space:nowrap;
+  font-size:3.4cqw; color:#fff; font-weight:900; white-space:nowrap; letter-spacing:.01em;
+  -webkit-text-stroke:0.6cqw #0B0A0C; paint-order:stroke fill;
 }
 .ribbon i{
-  display:block; width:0.62cqw; height:3.4cqw; border-radius:0.31cqw;
-  background:#fff; flex:none;
+  display:block; width:0.62cqw; height:3.7cqw; border-radius:0.31cqw; background:#fff; flex:none;
   box-shadow:0 0 0 0.24cqw #0B0A0C;
 }
-.ribbon i.l{transform:rotate(19deg)}
-.ribbon i.r{transform:rotate(-19deg)}
-
+.ribbon i.l{transform:rotate(-19deg)}
+.ribbon i.r{transform:rotate(19deg)}
 .punch{
-  position:absolute; left:2.4cqw; bottom:1.4cqw;
-  font-size:11.2cqw;
-  letter-spacing:-.02em;
-  white-space:nowrap;
-  color:transparent;
-  -webkit-text-stroke:2.4cqw #fff;
-  paint-order:stroke fill;
-  filter:drop-shadow(0 0.7cqw 1.1cqw rgba(0,0,0,.65));
+  position:absolute; left:1.6cqw; bottom:1.1cqw;
+  font-size:9.7cqw; letter-spacing:.004em; white-space:nowrap;
+  color:transparent; -webkit-text-stroke:1.85cqw #fff; paint-order:stroke fill;
+  filter:drop-shadow(0 0.6cqw 1cqw rgba(0,0,0,.65));
 }
 .punch::after{
-  content:attr(data-text);
-  position:absolute; left:0; top:0;
-  color:#FFE01F;
-  -webkit-text-stroke:1.0cqw #0B0A0C;
-  paint-order:stroke fill;
+  content:attr(data-text); position:absolute; left:0; top:0;
+  color:#FFE01F; -webkit-text-stroke:1.0cqw #0B0A0C; paint-order:stroke fill;
 }
-
 .nameplate{
-  position:absolute; right:2.2cqw; bottom:10.6cqw;
-  text-align:right; line-height:1.5;
-  color:#fff;
-  -webkit-text-stroke:0.34cqw #0B0A0C;
-  paint-order:stroke fill;
+  position:absolute; right:1.2cqw; bottom:13.4cqw; text-align:right; line-height:1.5; color:#fff;
+  -webkit-text-stroke:0.32cqw #0B0A0C; paint-order:stroke fill;
 }
-.nameplate .co{font-size:1.45cqw; font-weight:700}
-.nameplate .nm{font-size:1.75cqw; font-weight:900; letter-spacing:.04em}
+.nameplate .co{font-size:1.35cqw; font-weight:700}
+.nameplate .nm{font-size:1.6cqw; font-weight:900; letter-spacing:.05em}
 
 /* ---- page chrome ---- */
 .caption{
-  width:min(100%,1280px);
-  display:flex; flex-wrap:wrap; gap:10px 22px;
+  width:min(100%,1280px); display:flex; flex-wrap:wrap; gap:8px 22px;
   align-items:baseline; justify-content:space-between;
   font-size:13px; color:var(--page-muted); font-weight:500;
-  border-top:1px solid var(--page-line);
-  padding-top:14px;
+  border-top:1px solid var(--page-line); padding-top:13px;
 }
 .caption b{color:var(--page-fg); font-weight:700}
 .caption code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:12px; background:var(--page-card);
-  border:1px solid var(--page-line); border-radius:5px; padding:1px 6px;
-}
-@media (prefers-reduced-motion: reduce){
-  .board canvas.embers{opacity:.9}
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;
+  background:var(--page-card); border:1px solid var(--page-line); border-radius:5px; padding:1px 6px;
 }
 </style>
 
@@ -286,9 +191,11 @@ body{
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
         </div>
       </div>
-
       <div class="card pick">
         <div class="head"><span>Pro</span></div>
         <div class="body"><i class="l w9"></i><i class="l w7"></i><i class="l w8"></i><i class="l w5"></i></div>
@@ -299,9 +206,11 @@ body{
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
         </div>
       </div>
-
       <div class="card">
         <div class="head"><span>Max</span></div>
         <div class="body"><i class="l w9"></i><i class="l w7"></i><i class="l w8"></i><i class="l w5"></i></div>
@@ -311,27 +220,28 @@ body{
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
           <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
+          <div class="row"><i></i><b></b></div>
         </div>
       </div>
     </div>
 
-    <svg class="arrow" viewBox="0 0 200 175" aria-hidden="true">
-      <path d="M188 168 C150 158, 96 138, 62 96 L34 118 L18 22 L112 44 L84 66 C110 100, 152 122, 192 132 Z"
+    <svg class="arrow" viewBox="0 0 218 180" aria-hidden="true">
+      <path d="M206 172 C160 160, 104 138, 68 96 L38 122 L16 18 L118 46 L88 70 C116 104, 162 128, 210 138 Z"
             fill="#E1170F" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
     </svg>
 
     <div class="portrait empty" id="portrait">
       <img alt="" src="">
       <div class="grade"></div>
-      <div class="slot">顔写真スロット<small>切り抜きPNGを送ってもらえれば<br>ここに入れて色補正します</small></div>
+      <div class="slot">顔写真スロット<small>切り抜きPNGをもらえれば<br>ここに入れて色補正します</small></div>
     </div>
 
-    <div class="badge">初心者OK</div>
-    <div class="line-top">どこよりも簡単</div>
-
-    <div class="ribbon"><i class="l"></i><span>迷ったらこの順番でOK</span><i class="r"></i></div>
-
-    <div class="punch" data-text="最初の1歩はこれだけ">最初の1歩はこれだけ</div>
+    <div class="badge">初心者</div>
+    <div class="line-top">最初の1歩は</div>
+    <div class="ribbon"><i class="l"></i><span>どこよりも簡単</span><i class="r"></i></div>
+    <div class="punch" data-text="これだけでOK">これだけでOK</div>
 
     <div class="nameplate">
       <div class="co">株式会社LeapAI 執行役員</div>
@@ -342,7 +252,7 @@ body{
 
 <div class="caption">
   <div><b>1280 × 720</b> ／ コピー差し替え版</div>
-  <div>顔写真は <code>.portrait img</code> に差し込み、<code>--portrait</code> に同じURLを入れるとリムライトも乗ります</div>
+  <div>顔写真は <code>.portrait img</code> の src と <code>--portrait</code> に同じURLを入れる</div>
 </div>
 
 <script>
@@ -352,41 +262,44 @@ body{
   const W = 1280, H = 720;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // deterministic-ish PRNG so the field looks the same every load
   let s = 20260824;
   const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
   const P = [];
-  for (let i = 0; i < 220; i++){
+  for (let i = 0; i < 230; i++){
     P.push({
-      x: rnd() * W,
-      y: rnd() * H,
-      r: 0.7 + rnd() * 3.1,
+      x: rnd() * W, y: rnd() * H,
+      r: 0.5 + rnd() * 2.0,
       vy: -(0.12 + rnd() * 0.55),
       vx: (rnd() - 0.5) * 0.28,
-      a: 0.25 + rnd() * 0.75,
-      hue: 18 + rnd() * 22
+      a: 0.25 + rnd() * 0.72,
+      hue: 17 + rnd() * 22
     });
   }
 
   function draw(){
-    ctx.clearRect(0,0,W,H);
-    const g = ctx.createRadialGradient(W*0.5, H*0.62, 40, W*0.5, H*0.62, 760);
-    g.addColorStop(0, '#2A0D04');
-    g.addColorStop(0.45, '#170705');
-    g.addColorStop(1, '#080405');
+    const g = ctx.createRadialGradient(W*0.5, H*0.6, 40, W*0.5, H*0.6, 760);
+    g.addColorStop(0, '#1F0902');
+    g.addColorStop(0.42, '#100503');
+    g.addColorStop(1, '#050303');
     ctx.fillStyle = g;
     ctx.fillRect(0,0,W,H);
 
     ctx.globalCompositeOperation = 'lighter';
     for (const p of P){
-      const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.5);
-      grd.addColorStop(0, `hsla(${p.hue},100%,72%,${p.a})`);
-      grd.addColorStop(0.35, `hsla(${p.hue},100%,52%,${p.a * 0.42})`);
+      const R = p.r * 3.4;
+      const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+      grd.addColorStop(0, `hsla(${p.hue},100%,78%,${p.a})`);
+      grd.addColorStop(0.30, `hsla(${p.hue},100%,54%,${p.a * 0.40})`);
       grd.addColorStop(1, 'hsla(20,100%,50%,0)');
       ctx.fillStyle = grd;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 5.5, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, R, 0, Math.PI * 2);
+      ctx.fill();
+      // bright core so the spark reads as an ember, not a blob
+      ctx.fillStyle = `hsla(${p.hue + 12},100%,88%,${p.a * 0.9})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 0.5, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
